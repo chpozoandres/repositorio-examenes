@@ -233,18 +233,23 @@ const studyMaterials = {
     "esquemas": [
       {
         "topic": 1,
-        "name": "TEMA 1 - RI_261022_091112",
-        "url": "recursos/ri/esquemas/TEMA 1 - RI_261022_091112.pdf"
+        "name": "TEMA 1 - RI",
+        "url": "recursos/ri/esquemas/TEMA 1 - RI.pdf"
       },
       {
         "topic": 2,
-        "name": "TEMA 2 - RI_261022_192649",
-        "url": "recursos/ri/esquemas/TEMA 2 - RI_261022_192649.pdf"
+        "name": "TEMA 2 - RI",
+        "url": "recursos/ri/esquemas/TEMA 2 - RI.pdf"
       },
       {
         "topic": 3,
-        "name": "TEMA 3 - RI_261111_091710",
-        "url": "recursos/ri/esquemas/TEMA 3 - RI_261111_091710.pdf"
+        "name": "TEMA 3 -RI",
+        "url": "recursos/ri/esquemas/TEMA 3 -RI.pdf"
+      },
+      {
+        "topic": 4,
+        "name": "TEMA 4 - RI",
+        "url": "recursos/ri/esquemas/TEMA 4 - RI.pdf"
       }
     ]
   },
