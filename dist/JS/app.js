@@ -38,6 +38,14 @@ resources.bdd.simulacros.push(...bddSimulationGroups.map((group, index) => ({
   exam: 1,
   url: `#bdd/simulacro/${index}`
 })));
+resources.bdd.examenes.push(...bddTopic3Exams.map((group, index) => ({
+  title: group.title, exam: 2, questions: group.questions.length,
+  url: `#bdd/tema3-examen/${index}`
+})));
+resources.bdd.simulacros.push(...bddTopic3Simulations.map((group, index) => ({
+  title: group.title, exam: 2, questions: group.questions.length,
+  url: `#bdd/tema3-simulacro/${index}`
+})));
 const bddExams = [
   { exam: 1, title: 'Primer examen', topics: 'Temas 1 y 2' },
   { exam: 2, title: 'Segundo examen', topics: 'Tema 3' },
@@ -79,7 +87,7 @@ function renderInGuidance() {
 function renderBdd(section) {
   return `<div class="exam-groups">${bddExams.map(group => {
     const documents = resources.bdd[section].filter(resource => resource.exam === group.exam);
-    return `<section class="exam-group"><div class="exam-heading"><div><h2>${group.title}</h2><p>${group.topics}</p></div><span class="count">${documents.length} ${section === 'examenes' ? (documents.length === 1 ? 'examen' : 'exámenes') : 'simulacros'}</span></div>${documents.length ? documents.map(resource => `<article class="resource"><div><span class="resource-type">Formulario · ${section === 'simulacros' ? 'Simulacro' : 'Examen anterior'}</span><h3>${resource.title}</h3><p>${group.topics} · ${section === 'simulacros' ? '20 preguntas de verdadero/falso' : '3 exámenes de 20 preguntas'}</p></div><div class="resource-actions"><a href="${resource.url}">Realizar examen <span aria-hidden="true">→</span></a></div></article>`).join('') : `<p class="group-empty">${section === 'examenes' ? 'Todavía no hay exámenes anteriores para este bloque.' : 'Todavía no hay simulacros para este bloque.'}</p>`}</section>`;
+    return `<section class="exam-group"><div class="exam-heading"><div><h2>${group.title}</h2><p>${group.topics}</p></div><span class="count">${documents.length} ${section === 'examenes' ? (documents.length === 1 ? 'examen' : 'exámenes') : 'simulacros'}</span></div>${documents.length ? documents.map(resource => `<article class="resource"><div><span class="resource-type">Formulario · ${section === 'simulacros' ? 'Simulacro' : 'Examen anterior'}</span><h3>${resource.title}</h3><p>${group.topics} · ${resource.questions || 20} preguntas de verdadero/falso</p></div><div class="resource-actions"><a href="${resource.url}">Realizar examen <span aria-hidden="true">→</span></a></div></article>`).join('') : `<p class="group-empty">${section === 'examenes' ? 'Todavía no hay exámenes anteriores para este bloque.' : 'Todavía no hay simulacros para este bloque.'}</p>`}</section>`;
   }).join('')}</div>`;
 }
 const main = document.querySelector('main');
@@ -113,6 +121,10 @@ function render() {
   }
   if (id === 'bdd' && requestedSection === 'primer-examen') {
     renderBddExam(main, selectedExamId);
+    return;
+  }
+  if (id === 'bdd' && ['tema3-examen', 'tema3-simulacro'].includes(requestedSection)) {
+    renderBddTopic3(main, requestedSection === 'tema3-examen' ? 'examen' : 'simulacro', selectedExamId);
     return;
   }
   if (!subject) {
